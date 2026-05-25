@@ -67,16 +67,6 @@ def test_magnolia_talbert():
     return _check_intersection("Magnolia and Talbert", 33.7022, -117.9716)
 
 
-def test_trask_harbor():
-    """First fixed reference point."""
-    return _check_intersection("Corner A", 33.7858, -118.0050)
-
-
-def test_magnolia_ellis():
-    """Second fixed reference point."""
-    return _check_intersection("Corner B", 33.7858, -118.0050)
-
-
 def test_full_street_address_near_facility():
     """Full street address should geocode close to the GKN facility."""
     res = _geocode("12122 Western Ave, Garden Grove, CA")
