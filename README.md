@@ -5,19 +5,15 @@
 
 **During a real chemical emergency, an AI gathered the news and plain code decided which of its updates reached the page.**
 
-In May 2026 a chemical tank overheated in Garden Grove, California, and about 50,000 people had to leave their homes. The builder's partner kept seeing the same story under new headlines, so the builder made one page for the two of them: what officials said, the news, and a map. It was not sent out to the public during the incident. It is now a frozen archive of May 21 to 26, 2026.
+In May 2026 a chemical tank overheated in Garden Grove, California, and about 50,000 people had to leave their homes. My partner kept seeing the same story under new headlines, so I made one page for the two of us: what officials said, the news, and a map. It was not sent out to the public during the incident. It is now a frozen archive of May 21 to 26, 2026.
 
 > **Informational only. Not official emergency guidance.** The incident resolved **May 26, 2026**. For any current emergency, call **911** and see **[ggcity.org/emergency](https://ggcity.org/emergency)**.
 >
 > *Independent and not affiliated with, endorsed by, or operated by the City of Garden Grove, the Orange County Fire Authority, Cal OES, the EPA, or any government agency.*
 
-```mermaid
-flowchart LR
-    A[AI reads news and official pages] --> B[AI fills in a fixed form]
-    B --> C[Checker: plain code, no AI]
-    C -->|passes| D[The page]
-    C -->|fails| E[Dropped or held back]
-```
+<p align="center">
+  <img src="docs/assets/how-it-works.svg" alt="An AI reads news and official pages, then fills in a fixed form. A checker made of plain code, with no AI, reads the form. What passes goes to the page. What fails is dropped or held back." width="840">
+</p>
 
 <p align="center">
   <a href="https://ggtankwatch.org"><img src="docs/assets/preview-desktop.png" alt="Desktop view of GG Tank Watch: the map of the former evacuation zone, shelters and the tank facility" width="840"></a>
@@ -27,10 +23,10 @@ flowchart LR
 
 | Part | Who did it |
 |---|---|
-| What the page must and must never do, including the two-source rule for an all-clear | The builder |
-| Removing the address checker: only the fire authority can say if a street is safe | The builder |
-| Removing all non-English text: no fluent reviewer could check it | The builder |
-| The code, tests and docs | AI coding agents (Claude), directed by the builder |
+| What the page must and must never do, including the two-source rule for an all-clear | Me |
+| Removing the address checker: only the fire authority can say if a street is safe | Me |
+| Removing all non-English text: no fluent reviewer could check it | Me |
+| The code, tests and docs | AI coding agents (Claude), directed by me |
 | Reading news and official pages, then filling in a fixed form | An AI model (Claude) with web search |
 | The archive's summaries and timeline | Compiled with AI help, then checked by people |
 | Deciding which of the AI's updates reached the page | Plain code: [`scripts/update_status.py`](scripts/update_status.py) |
@@ -60,8 +56,8 @@ The limit: this shows the checker refuses the fakes it is handed, not how often 
 
 | Problem | How it was found | What changed | What guards it now |
 |---|---|---|---|
-| An address tool gave each address its own safety verdict | The builder's call, May 26 ([design log D-030](docs/archive/DESIGN_LOG.md)) | Removed that day | [`test_safety.py`](eval/test_safety.py) |
-| Vietnamese safety text no fluent reviewer could check | The builder's call, May 30 ([D-033](docs/archive/DESIGN_LOG.md)) | All non-English text removed; readers sent to officials' translations | [`test_language_access.py`](eval/test_language_access.py) |
+| An address tool gave each address its own safety verdict | My call, May 26 ([design log D-030](docs/archive/DESIGN_LOG.md)) | Removed that day | [`test_safety.py`](eval/test_safety.py) |
+| Vietnamese safety text no fluent reviewer could check | My call, May 30 ([D-033](docs/archive/DESIGN_LOG.md)) | All non-English text removed; readers sent to officials' translations | [`test_language_access.py`](eval/test_language_access.py) |
 | 1 of 92 news links was wrong by one word, yet its note said "verified" | AI-run audit, June 4 ([section 3](docs/archive/AUDIT_2026-06-04.md)) | Swapped for a working source | [`test_news_archive_provenance_links.py`](eval/test_news_archive_provenance_links.py) |
 | The terms and accessibility pages described removed features | Same audit ([section 6](docs/archive/AUDIT_2026-06-04.md)) | Both corrected | [`test_static_page_accuracy.py`](eval/test_static_page_accuracy.py) |
 | 2 more links had stopped working (one gone, one behind a login) | AI-run audit, July 21 ([record](docs/archive/AUDIT_2026-07-21_FABLE5.md)) | Kept as the record, with dated notes in the data file (not shown on the page) | Same link test |

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">How an update reached the page</title>
+  <desc id="d">An AI reads news and official pages, then fills in a fixed form. A checker made of plain code, with no AI, reads the form. What passes goes to the page. What fails is dropped or held back.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="298" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <g fill="none" stroke="#57606a" stroke-width="2">
+    <path d="M220 150H258" marker-end="url(#a)"/>
+    <path d="M450 150H488" marker-end="url(#a)"/>
+    <path d="M680 135H704V80H758" marker-end="url(#a)"/>
+    <path d="M680 165H704V220H758" marker-end="url(#a)"/>
+  </g>
+  <g stroke-width="2">
+    <rect x="30" y="100" width="190" height="100" rx="10" fill="#eef4ff" stroke="#4c7dd0"/>
+    <rect x="260" y="100" width="190" height="100" rx="10" fill="#eef4ff" stroke="#4c7dd0"/>
+    <rect x="490" y="100" width="190" height="100" rx="10" fill="#fff7e0" stroke="#b7791f"/>
+    <rect x="760" y="40" width="170" height="80" rx="10" fill="#e9f7ef" stroke="#1a7f4b"/>
+    <rect x="760" y="180" width="170" height="80" rx="10" fill="#f6f8fa" stroke="#6e7781"/>
+  </g>
+  <g fill="#1f2328" font-size="18" text-anchor="middle">
+    <text x="125" y="133" font-weight="600">AI reads</text>
+    <text x="125" y="157">news and official</text>
+    <text x="125" y="180">pages</text>
+    <text x="355" y="144" font-weight="600">AI fills in</text>
+    <text x="355" y="168">a fixed form</text>
+    <text x="585" y="144" font-weight="600">Checker</text>
+    <text x="585" y="168">plain code, no AI</text>
+    <text x="845" y="86" font-weight="600">The page</text>
+    <text x="845" y="215" font-weight="600">Dropped</text>
+    <text x="845" y="239">or held back</text>
+  </g>
+  <g fill="#57606a" font-size="16" text-anchor="middle">
+    <text x="722" y="70">passes</text>
+    <text x="722" y="244">fails</text>
+  </g>
+</svg>
