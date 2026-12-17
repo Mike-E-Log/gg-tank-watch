@@ -30,7 +30,7 @@ How GG Tank Watch differs from existing emergency information tools, and why the
 |-----------|-------------------|--------------|-----------------|---------------|
 | Update cadence | Bulk statements | Live blog (manual) | Real-time (crowdsourced) | Every 30 min (AI-compiled, human-checked) |
 | Source verification | Authoritative by definition | Editorial standards | Crowdsourced, unverified | Automated provenance validation (P0-2) |
-| All-clear relay safety | N/A (they are the authority) | Editorial judgment | None | Corroboration gate (P0-1): ≥2 sources, ≥1 official |
+| All-clear relay safety | N/A (they are the authority) | Editorial judgment | None | Corroboration gate (P0-1): ≥2 listed sources, ≥1 official |
 | Freshness honesty | Timestamp on statement | Timestamp on post | None | Two-timestamp system (write age vs. data age, P0-3) |
 | Address-level context | Zonehaven zone lookup | None | None | Links to the official zone lookup (Zonehaven); no address input |
 | Language | Varies by agency | English only | English only | English-only by design; LEP residents routed to officials' verified translations (G1) |
@@ -48,7 +48,7 @@ The critical design question: when you put an LLM between official emergency sou
 - **Authority creep.** A confident AI verdict competes with the official source. A resident who sees "SAFE" on the dashboard may not check ggcity.org/emergency.
 - **LLM failure mode.** The model hallucinates an all-clear → the dashboard says "safe" → a family stops evacuating. This is F1, the catastrophic failure mode.
 
-**Option B: Conduit.** The tool amplifies, translates, and routes official information. It never says "you should": it says "officials say X; confirm at the official source." The LLM summarizes; the controls ensure it can't fabricate or downgrade without corroboration; the UI always points to the official channel.
+**Option B: Conduit.** The tool amplifies, translates, and routes official information. It never says "you should": it says "officials say X; confirm at the official source." The LLM summarizes; the controls drop quotes from unlisted websites and hold back an all-clear unless two sources, one official, are listed; the UI always points to the official channel.
 
 **Why Option B is correct:**
 - **Helping the most people and minimizing liability are the same lane.** The conduit pattern makes the tool more trustworthy (every statement is sourced), more useful (sourced updates and the official zone lookup in one place), and less dangerous (a hallucination can't produce a false all-clear).

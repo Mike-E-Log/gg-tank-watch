@@ -2,7 +2,7 @@
 
 > A first-person writeup of the method and the build. Every claim traces to a file in the repo.
 
-**TL;DR.** During a chemical-tank evacuation that moved about 50,000 people, I built a dashboard that used an AI language model (LLM) to summarize official and news sources every 30 minutes. The one failure that could get someone killed is the model confidently saying "it's safe" when it isn't. You can't fix that by prompting carefully. So I bounded the model's authority in the system itself. The tool is a pure information conduit: it routes people to officials and writes no safety verdicts of its own. Every model output passes through one validation checkpoint with asymmetric corroboration gates: stricter checks on all-clear signals than on danger signals. An automated eval harness, with control-specific tests gating corroboration, provenance, freshness, and date sanity, checks the behavior on every update. The design principle is the testable one. You can't write an automated test for "the verdict is correct," but you can write one for "the system never exceeded its authority." This is a small, real instance of scalable oversight (keeping the system's behavior checkable as it operates) and AI control on a deployed consumer system, and the safety work made the product better, not worse.
+**TL;DR.** During a chemical-tank evacuation that moved about 50,000 people, I built a dashboard that used an AI language model (LLM) to summarize official and news sources every 30 minutes. The one failure that could get someone killed is the model confidently saying "it's safe" when it isn't. You can't fix that by prompting carefully. So I bounded the model's authority in the system itself. The tool is a pure information conduit: it routes people to officials and writes no safety verdicts of its own. Every model output passes through one validation checkpoint with asymmetric corroboration gates: stricter checks on all-clear signals than on danger signals. An automated eval harness, with control-specific tests gating corroboration, provenance, freshness, and date sanity, checks the behavior on every code change. The design principle is the testable one. You can't write an automated test for "the verdict is correct," but you can write one for "the system never exceeded its authority." This is a small, real instance of scalable oversight (keeping the system's behavior checkable as it operates) and AI control on a deployed consumer system, and the safety work made the product better, not worse.
 
 ## The setup
 
@@ -41,27 +41,27 @@ The model never writes the file people see. Its output goes through one chokepoi
 | Direction | Gate | Why |
 |---|---|---|
 | Danger-side update (injuries, expansion) | relays on 1 source | over-warning is acceptable |
-| Downgrade toward all-clear (lifted, resolved) | needs 2+ sources, 1+ official | under-warning is catastrophic |
+| Downgrade toward all-clear (lifted, resolved) | needs 2+ listed sources, 1+ official | under-warning is catastrophic |
 | Data freshness | advances only on source-backed facts | stale-but-fresh is worse than visibly stale |
-| Source tracking (provenance) | dropped unless the URL was actually retrieved | a fabricated source is worse than a missing one |
+| Source tracking (provenance) | dropped unless its website is on the AI's source list | a fabricated source is worse than a missing one |
 
-**P0-1, corroboration gate.** A downgrade toward all-clear (`evacuation_lifted: true`, or an `incident_resolved_iso`) needs at least two independent sources, at least one of them an official agency host. Below that bar, the field is forced back to its safe default. One hallucinated true/false flag can't produce an all-clear. Danger-side updates relay on a single source, on purpose.
+**P0-1, corroboration gate.** A downgrade toward all-clear (`evacuation_lifted: true`, or an `incident_resolved_iso`) is held back unless the AI listed at least two sources, at least one of them an official agency host. The code counts the sources; it does not read them. Below that bar, the field is forced back to its safe default. A true/false flag on its own can't produce an all-clear. Danger-side updates relay with no source count, on purpose.
 
-**P0-2, provenance check.** Every statement's `source_url` is checked against the URLs actually retrieved that run. A citation to a URL that wasn't fetched gets dropped. An unsourced statement gets rejected. The model can't invent a quote and pin it on an agency.
+**P0-2, provenance check.** Every statement's `source_url` is checked, by website, against the AI's own list of sources for that run. A statement from a website that isn't on the list gets dropped. An unsourced statement gets rejected. A wrong link or quote on a listed website still gets through.
 
-**P0-3, freshness honesty.** Two separate timestamps. `last_updated_iso` is when we wrote the file. `data_as_of_iso` is when we last actually learned something. An empty run keeps the old data timestamp, and the staleness banner keys off data age, not write age. The system can't stamp old data as fresh.
+**P0-3, freshness honesty.** Two separate timestamps. `last_updated_iso` is when we wrote the file. `data_as_of_iso` is when we last actually learned something. An empty run keeps the old data timestamp, and the staleness banner keys off data age, not write age. An empty run can't stamp old data as fresh.
 
 **P1-1, date sanity.** Future or malformed resolution dates get nulled before they can flip the incident to resolved. Severity is computed from structured fields, never read out of the model's prose.
 
 There's also a failure contract. If the gather step fails (no API key, network down, or the model refuses), it reports failure with empty output. The writer is skipped, `status.json` is left untouched, and the staleness banner fires on schedule. Failure degrades to visibly stale, never to confidently wrong.
 
-This is the part I think of as AI control: keeping the system's actions inside a known, bounded space rather than relying on the model to behave. The system's authority is bounded by design, not by instruction. The corroboration gate doesn't ask the model to be careful. It makes a single hallucinated value unable to reach users as an official-looking all-clear.
+This is the part I think of as AI control: keeping the system's actions inside a known, bounded space rather than relying on the model to behave. The system's authority is bounded by design, not by instruction. The corroboration gate doesn't ask the model to be careful. It holds back an all-clear unless two sources, one official, are listed.
 
 ## Scalable oversight: the eval harness
 
-Structural controls are only worth trusting if you can show they hold, and keep holding as the code changes. So the controls come with an automated eval harness (every test green via `python eval/run_all.py --skip integration`). Its control-specific tests gate corroboration, provenance, freshness, and date sanity. They run every cycle and gate on exit code. A few of them:
+Structural controls are only worth trusting if you can show they hold, and keep holding as the code changes. So the controls come with an automated eval harness (every test green via `python eval/run_all.py --skip integration`). Its control-specific tests gate corroboration, provenance, freshness, and date sanity. They run on every code change and gate on exit code; the timed data refreshes skipped them. A few of them:
 
-- `test_lifted_requires_corroboration` and `test_resolved_requires_two_sources`: a single source can't authorize a downgrade.
+- `test_lifted_requires_corroboration` and `test_resolved_requires_two_sources`: a single source can't lift the evacuation or mark it resolved.
 - `test_fabricated_source_url_not_in_snapshot` and `test_statement_without_source_url_rejected`: invented provenance is dropped.
 - `test_empty_facts_do_not_advance_data_as_of`: an empty run can't fake currency.
 - `test_future_resolved_iso_suppressed`: a bad date can't resolve the incident.
@@ -85,7 +85,7 @@ So "bound your authority, route to the real authority, and don't manufacture rel
 The harness is strongest where failure is binary and catastrophic, and weakest where it's gradual and subtle. Honestly: 6 of 12 mapped failure modes are fully guarded by tests, 4 are partly guarded, and 2 operational ones have no automated coverage at all. It does not catch:
 
 - Plausible-but-wrong numbers. 48,000 evacuees instead of 50,000 sails through. The gross-error gate catches a 50%-plus drop, not a small one.
-- Coordinated prompt injection (an attack where malicious text in a retrieved source tries to override the model's instructions) across two or more sources where one spoofs an official hostname. The corroboration gate blocks the single-source effect, not a determined multi-source cause. I accept that residual and write it down instead of pretending the architecture closes it.
+- Prompt injection (an attack where malicious text in a retrieved source tries to override the model's instructions) that makes the AI say "lifted" while its list holds an official page. The corroboration gate blocks the single-source effect, not the cause. I accept that residual and write it down instead of pretending the architecture closes it.
 - Silent scheduler failure. There's no external heartbeat, so the staleness banner is the only in-app signal, and a banner bug plus a stopped refresh job would have to fail together.
 - Gradual tone drift, the model slowly getting more reassuring. No binary test catches tone. The human review step is the control there, not the harness.
 

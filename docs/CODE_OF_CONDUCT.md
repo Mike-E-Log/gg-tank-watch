@@ -8,13 +8,13 @@ GG Tank Watch is a community information conduit. We amplify, translate, and rou
 
 2. **No directives.** We never tell anyone to evacuate, shelter in place, or take any specific safety action. We route residents to the official channels that do. The distinction between "you should leave" and "officials say the evacuation zone includes your area: confirm at ggcity.org/emergency" is load-bearing.
 
-3. **Accuracy over speed.** A delayed truth is better than a fast error. When sources conflict, we hold publication until corroborated. Relaying a downgrade toward all-clear (evacuation lifted, zone reductions) requires at least two sources including one official agency.
+3. **Accuracy over speed.** A delayed truth is better than a fast error. Relaying a downgrade toward all-clear (evacuation lifted) requires at least two listed sources including one official agency.
 
 4. **No editorializing.** We report what officials and credentialed outlets say. We do not add commentary, speculation, or opinion about what might happen, what should happen, or who is responsible.
 
 5. **No personal information.** We never publish names, addresses, or identifying details of affected residents. Aggregate data only (e.g., "~50,000 residents under evacuation orders").
 
-6. **AI transparency.** Our data pipeline uses AI to compile and summarize information from verified sources. A human reviews the output before publication. This is disclosed to every visitor.
+6. **AI transparency.** Our data pipeline used AI to compile and summarize information. During the incident, plain code, not a person, decided what was published. This is disclosed to every visitor.
 
 7. **Corrections.** When we get something wrong, we correct it promptly. The correction is visible (not a silent edit). If the error was safety-relevant, we note the correction prominently.
 

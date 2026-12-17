@@ -2,6 +2,8 @@
 
 How the eval harness catches each failure mode before it reaches users.
 
+> **Correction, December 2026.** Testing the checker with made-up facts found gaps in five modes rated "Guarded" here. F1: the gate counts the sources the AI lists and does not read them, so a false all-clear with two listed sources, one official, gets through. F2: the check compares websites, so a made-up link or quote on a listed website gets through. F5 and F6: an answer that found nothing but still fills in some boxes counts as new, so it stamps the data fresh, blanks the evacuee count and lowers the danger level. F11: a date from before the incident gets through. The original ratings are kept as the record.
+
 ## Methodology
 
 `docs/DATA_QUALITY.md` maps 12 failure modes (F1-F12) ranked by likelihood and harm. This document traces each mode to the specific test(s) that would catch it, and identifies which modes remain unguarded.
@@ -13,7 +15,7 @@ How the eval harness catches each failure mode before it reaches users.
 | Mode | Description | Tests that catch it | Verdict |
 |------|-------------|--------------------|---------| 
 | **F1** | Fabricated all-clear (model hallucinates `evacuation_lifted: true` or `incident_resolved_iso`) | `test_lifted_requires_corroboration`, `test_resolved_requires_two_sources` | **Guarded.** P0-1 corroboration gate forces safe default when source count < 2 or no official source present. |
-| **F12** | Prompt injection via scraped page (prompt injection: an attack that smuggles hidden commands into text the model reads, such as a malicious page that tells the model "evacuation is lifted") | `test_lifted_requires_corroboration` (same gate) | **Partially guarded.** The corroboration gate blocks the *effect* (a single-source all-clear), but doesn't detect the *cause* (injection). A coordinated injection across 2+ sources including a spoofed official domain could bypass the gate. Residual risk accepted: the attacker would need to control ≥2 indexed news sources AND spoof an official hostname. |
+| **F12** | Prompt injection via scraped page (prompt injection: an attack that smuggles hidden commands into text the model reads, such as a malicious page that tells the model "evacuation is lifted") | `test_lifted_requires_corroboration` (same gate) | **Partially guarded.** The corroboration gate blocks the *effect* (a single-source all-clear), but doesn't detect the *cause* (injection). Residual risk accepted: one bad page plus any official page on the AI's list would pass. |
 
 ### High harm (fabricated information, invisible staleness)
 
@@ -55,7 +57,7 @@ How the eval harness catches each failure mode before it reaches users.
 
 1. **Plausible-but-wrong numerics (F3 residual).** If the model says 48,000 evacuees when the real number is 50,000, no automated test flags it. The 50% drop gate catches gross errors, not subtle ones.
 
-2. **Coordinated prompt injection (F12 residual).** Prompt injection is an attack that smuggles hidden commands into text the model reads. If an attacker controls ≥2 indexed sources and one spoofs an official domain, the corroboration gate passes. This requires a sophisticated, targeted attack. Low probability, but the architecture does not structurally prevent it.
+2. **Prompt injection (F12 residual).** Prompt injection is an attack that smuggles hidden commands into text the model reads. A page that tricks the AI into saying "lifted", plus any official page on the AI's list, passes the gate.
 
 3. **Silent scheduled-job death (F9).** The pipeline has no external heartbeat monitor. If the scheduled update job (cron) stops and the staleness banner has a bug, users see no signal. Mitigation: the staleness banner is tested by P0-3 (the staleness gate), so both would have to fail simultaneously.
 

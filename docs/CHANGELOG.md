@@ -333,7 +333,7 @@ Pre-distribution trust and liability hardening from `docs/LEGAL.md` (minimum-bar
 - **News videos panel** generalized to **"Major news updates"**: supports both YouTube videos (`youtube_id` auto-derives `https://img.youtube.com/vi/{id}/hqdefault.jpg` thumbnail) and news article entries (no play overlay, document-icon placeholder when no thumbnail). 11 entries curated covering ABC7 LA, NBC LA, KTLA, ABC News, News18. Selection criteria: recency, coverage depth, format mix.
 - **Client-side OG image fetcher** for article thumbnails (Microlink API, free tier, no key). Articles without a hardcoded `thumbnail_url` get their preview image fetched + cached in localStorage for 24 hours. Falls back gracefully to the typed placeholder if Microlink fails or rate-limits.
 - **Statement backfill** (D-023 follow-up). Full incident timeline now: OCFA initial alert (Thu 5/21), Covey "tank will fail" press conference (Fri 5/22), drone temp rise 77→90°F (Sat 5/23), OC DA tipline launch + X-Law class action lawsuit (Sat evening), OCFA recon crack discovery (Sun 5/24), Chinsio-Kwong toxicity briefing, McGovern positive-intel update, gauge-pegged-at-100°F note, Costa Mesa fairgrounds opens for RV shelter. 12 statements in sidebar.
-- **Two fixed reference pins on map**: Corner A + Corner B, color-coded by current safety verdict (auto-recolored on wind updates).
+- **Two fixed reference pins on map**, color-coded by current safety verdict (auto-recolored on wind updates).
 - **Safety checker**: geocodes any OC address/intersection via Nominatim, computes verdict (CRITICAL / HIGH / ELEVATED / SAFE), drops pin on map. New `D-019` and `D-020` in design log.
 - **Statement card polish**: 14px bold date+time as the dominant line, agency on its own line, `Newest` red badge + red left-border on the most recent, `Recent` amber badge on statements <2 hours old, relative time `(N min ago)` on every card.
 - **Sticky right sidebar** for statements (collapses to bottom-of-page below 1000px viewport). URGENT/UPDATE banner is now clickable: scrolls sidebar list to top + flashes the newest statement.
@@ -346,12 +346,12 @@ Pre-distribution trust and liability hardening from `docs/LEGAL.md` (minimum-bar
 - **Facility coordinates**: corrected to 33.7858, -118.0050 (12122 Western Ave per news reports; was a guess at 33.7748, -117.9978).
 - **BREAKING banner classification**: split into URGENT (red, pulsing, beep, for act-now changes) and UPDATE (amber, no beep, for info-level like new statements). `breaking_level: urgent | info` field added to `status.json`. See D-016.
 - **Map fitBounds**: now includes `fixed_points` and `shelters` so the southern/northern markers stay in viewport on initial load.
-- **Geocoder bias**: Garden Grove → Orange County (with viewbox fallback) so generic intersections like "Magnolia & Talbert" find the OC location instead of out-of-state matches. D-020.
+- **Geocoder bias**: Garden Grove → Orange County (with viewbox fallback) so street corners find the OC location instead of out-of-state matches. D-020.
 - **Section headers** added between page regions (`MAP`, `CHECK AN ADDRESS`, `EVACUATION SHELTERS`, `MAJOR NEWS UPDATES`, `INCIDENT DETAILS`, `SOURCES`) for visual hierarchy.
 
 ### Fixed
 - **Writer bug**: piping partial facts (e.g., `cat data/news_seed.json | python scripts/update_status.py` which only contains `videos`) silently downgraded severity to "low" because `derive_severity()` walked off the rules table on missing fields. Next real tick fired a false URGENT "Severity bumped: low → high". Fix: only re-derive severity when this tick provides one of the severity-relevant fields (`evacuation_residents`, `evacuation_lifted`, `incident_resolved_iso`, `injuries`, `tank_failed`, `explosion_confirmed`). Otherwise carry prev. New `test_partial_facts_dont_downgrade_severity` locks the fix in. Eval went from 23/23 → 24/24.
-- **fitBounds** missed `fixed_points` so Corner B (the southern green pin) was cut below the viewport.
+- **fitBounds** missed `fixed_points` so the southern pin was cut below the viewport.
 - **Hardcoded ABC7 article thumbnails** weren't loading (likely CDN hotlink restrictions). Removed; replaced by Microlink OG fetch.
 
 ### Repo
@@ -366,7 +366,7 @@ Pre-distribution trust and liability hardening from `docs/LEGAL.md` (minimum-bar
 - `eval/` directory with pytest-style behavioral suite:
   - `test_writer.py`: 5-state sequence (baseline / no-diff / urgent-toggle / stable / resolved) + new-statement + residents-shift + schema validation
   - `test_safety.py`: known-input → known-verdict coverage for the safety checker
-  - `test_geocoder.py`: live Nominatim regression for Magnolia & Talbert, Corner A, full street address
+  - `test_geocoder.py`: live Nominatim regression for street corners and a full street address
   - `test_schema.py`: JSON schema validation for `status.json` + `config.json`
   - `run_all.py`: runs everything, appends to `eval/scores.jsonl`, prints scorecard
   - `rubrics/design_quality.md`: LLM-as-judge prompt for evaluating individual design decisions
@@ -381,7 +381,7 @@ Pre-distribution trust and liability hardening from `docs/LEGAL.md` (minimum-bar
 ## [v0.4] 2026-05-24 (UPDATE banner + sidebar + statement card polish)
 
 ### Added
-- Two fixed reference pins on the map (Corner A, Corner B), auto-recolored by current safety verdict.
+- Two fixed reference pins on the map, auto-recolored by current safety verdict.
 - Sticky right-sidebar for official statements (collapses to bottom-of-page below 1000px viewport).
 - "Newest" red badge on the most recent statement + "Recent" amber badge on statements <2 hours old.
 - UPDATE/URGENT banner is now clickable: scrolls sidebar list to top + flashes the newest statement.

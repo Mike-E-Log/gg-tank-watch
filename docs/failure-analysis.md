@@ -2,6 +2,8 @@
 
 How the automated tests catch each failure mode before it reaches users.
 
+> **Correction, December 2026.** Testing the checker with made-up facts found gaps in five modes rated "Guarded" here. F1: the gate counts the sources the AI lists and does not read them, so a false all-clear with two listed sources, one official, gets through. F2: the check compares websites, so a made-up link or quote on a listed website gets through. F5 and F6: an answer that found nothing but still fills in some boxes counts as new, so it stamps the data fresh, blanks the evacuee count and lowers the danger level. F11: a date from before the incident gets through. The original ratings are kept as the record.
+
 ## Methodology
 
 [`docs/DATA_QUALITY.md`](https://github.com/Mike-E-Log/gg-tank-watch/blob/main/docs/DATA_QUALITY.md) in the dashboard repo maps 12 failure modes (F1–F12) ranked by likelihood and harm. This document traces each mode to the specific test(s) that would catch it, and identifies which modes remain unguarded.
@@ -13,7 +15,7 @@ How the automated tests catch each failure mode before it reaches users.
 | Mode | Description | Tests that catch it | Verdict |
 |------|-------------|--------------------|---------| 
 | **F1** | Fabricated all-clear (model hallucinates `evacuation_lifted: true` or `incident_resolved_iso`) | `test_lifted_requires_corroboration`, `test_resolved_requires_two_sources` | **Guarded.** The corroboration gate (P0-1) forces a safe default when fewer than 2 sources are present, or when no official source is among them. |
-| **F12** | Prompt injection via scraped page (malicious page tells model "evacuation is lifted") | `test_lifted_requires_corroboration` (same gate) | **Partially guarded.** The corroboration gate blocks the *effect* (a single-source all-clear), but doesn't detect the *cause* (injection). A coordinated injection across 2+ sources including a spoofed official domain could bypass the gate. Residual risk accepted: the attacker would need to control ≥2 indexed news sources AND spoof an official hostname. |
+| **F12** | Prompt injection via scraped page (malicious page tells model "evacuation is lifted") | `test_lifted_requires_corroboration` (same gate) | **Partially guarded.** The corroboration gate blocks the *effect* (a single-source all-clear), but doesn't detect the *cause* (injection). Residual risk accepted: one bad page plus any official page on the AI's list would pass. |
 
 ### High harm (fabricated information, invisible staleness)
 
@@ -57,7 +59,7 @@ How the automated tests catch each failure mode before it reaches users.
 
 1. **Plausible-but-wrong numerics (F3 residual).** If the model says 48,000 evacuees when the real number is 50,000, no automated test flags it. The 50% drop gate catches gross errors, not subtle ones.
 
-2. **Coordinated prompt injection (F12 residual).** If an attacker controls ≥2 indexed sources and one spoofs an official domain, the corroboration gate passes. This requires a sophisticated, targeted attack: low probability, but the architecture doesn't structurally prevent it.
+2. **Prompt injection (F12 residual).** A page that tricks the AI into saying "lifted", plus any official page on the AI's list, passes the gate.
 
 3. **Silent cron death (F9).** The scheduled job has no external heartbeat monitor. If the scheduled job stops and the staleness banner also has a bug, users see no signal. Both would have to fail at the same time. The staleness banner is itself tested by the freshness check (P0-3).
 

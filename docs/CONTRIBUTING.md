@@ -32,7 +32,7 @@ The project maintains a behavioral eval harness in `eval/`. Before any PR can me
 python eval/run_all.py --skip integration
 ```
 
-All tests must pass (`python eval/run_all.py --skip integration` must exit 0, every test green). The harness checks safety-critical properties: no fabricated sources, no authored directives, no stale data presented as fresh, provenance on every claim.
+All tests must pass (`python eval/run_all.py --skip integration` must exit 0, every test green). The harness checks safety-critical properties: quotes from unlisted websites dropped, no authored directives, an empty answer not stamped as fresh, a source link on every statement.
 
 ## Translation constraint (G1)
 
@@ -40,7 +40,7 @@ Safety-critical copy must never be machine-translated. English is the fallback u
 
 ## Data pipeline
 
-The refresh pipeline lives in `scripts/`. `refresh_local.py` pulls from official and news sources, applies the AI summarization pipeline (with human review), and writes `status.json`. The dashboard reads this file client-side.
+The refresh pipeline lives in `scripts/`. `refresh_local.py` pulls from official and news sources, applies the AI summarization pipeline, and writes `status.json`. The dashboard reads this file client-side.
 
 AI-generated summaries carry a persistent disclosure: "compiled with AI assistance, checked by people."
 

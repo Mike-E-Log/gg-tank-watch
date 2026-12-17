@@ -303,7 +303,7 @@ Each decision has:
 
 - **Date:** 2026-05-24
 - **Status:** Superseded by [D-030](#d-030) (safety-colored verdict pins were authored hazard assessments; removed in the conduit pivot).
-- **Context:** User: "I'd like some fixed points on the map. Corner A, Corner B."
+- **Context:** User asked for two fixed reference points on the map.
 - **Decision:** New `config.json.map.fixed_points` array. Rendered as circle markers with persistent tooltips. **Color-coded by current safety verdict** (green/amber/red/dark-red) so the user sees at-a-glance whether a landmark is safe right now. Auto-recolored every 5 min when wind updates.
 - **Alternatives:**
   - **Static blue markers (rejected):** misses the safety angle.
@@ -316,7 +316,7 @@ Each decision has:
 
 - **Date:** 2026-05-24
 - **Status:** Active.
-- **Context:** First geocoder bias was "Garden Grove, CA" which failed for "Magnolia & Talbert" (an example) because it is outside the city.
+- **Context:** First geocoder bias was "Garden Grove, CA" which failed for street corners outside the city.
 - **Decision:** Widened bias to "Orange County, CA" + added a viewbox-bounded fallback (-118.10, 33.85, -117.85, 33.65) for tough intersections. Two attempts: free-text with bias appended, then viewbox-bounded.
 - **Alternatives:**
   - **Dedicated intersection geocoder (rejected):** none of the free ones are reliable.

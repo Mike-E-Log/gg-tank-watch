@@ -12,7 +12,7 @@ flowchart TD
         direction TB
         B["chokepoint\n(single entry point)"]
         B --> C["P0-1 Corroboration gate\nDowngrade toward all-clear? Needs ≥2 sources\n+≥1 official host. Single source → safe default."]
-        B --> D["P0-2 Provenance check\nSource URL not in sources_checked? Drop it.\nNo source_url at all? Reject statement."]
+        B --> D["P0-2 Provenance check\nSource website not on the AI's list? Drop it.\nNo source_url at all? Reject statement."]
         B --> E["P0-3 Freshness honesty\nEmpty-facts tick? data_as_of_iso stays old.\nStaleness banner keys off data age, not write age."]
         B --> F["P1-1 Date sanity\nFuture or malformed resolved_iso? Null it.\nSeverity = computed, never extracted."]
     end
@@ -30,11 +30,11 @@ flowchart TD
     style H fill:#dcfce7,stroke:#16a34a,color:#000
 ```
 
-**Asymmetric gating principle:** danger-side updates relay on 1 source (over-warning is acceptable); downgrades toward all-clear (`evacuation_lifted`, `incident_resolved_iso`, severity drop) require ≥2 sources including ≥1 official host (under-warning is catastrophic). These gates govern which official facts get republished. The site never authored or displayed an alert level of its own. The LLM cannot write `status.json` directly. All output passes through the chokepoint.
+**Asymmetric gating principle:** danger-side updates relay without a source check (over-warning is acceptable); the two all-clear fields (`evacuation_lifted`, `incident_resolved_iso`) are held back unless the AI listed ≥2 sources including ≥1 official host (under-warning is catastrophic). The code counts the listed sources; it does not read them. These gates govern which official facts get republished. Since May 26, 2026 the site has shown no alert level of its own; before that it showed one computed in code. The LLM cannot write `status.json` directly. All output passes through the chokepoint.
 
 ## The problem
 
-An LLM summarizes live news sources every 30 minutes and writes structured data to a dashboard serving ~50,000 evacuated residents during a chemical tank emergency. If the model hallucinates an "all-clear," a sheltering family might stop evacuating. If it fabricates a source, the dashboard's credibility collapses. If it timestamps stale data as fresh, the staleness banner never fires and users trust outdated information.
+An LLM summarizes live news sources every 30 minutes and writes structured data to a dashboard about a chemical tank emergency that evacuated ~50,000 residents. If the model hallucinates an "all-clear," a sheltering family might stop evacuating. If it fabricates a source, the dashboard's credibility collapses. If it timestamps stale data as fresh, the staleness banner never fires and users trust outdated information.
 
 The governing principle: **a wrong "you're safe" is far more harmful than a wrong "still dangerous."** The pipeline must fail visibly stale, never confidently wrong.
 
@@ -47,7 +47,7 @@ gather_facts.py          update_status.py            dashboard.html
                          │  CONTROL LAYER       │
                          │                      │
                          │  P0-1 Corroboration  │ ← downgrades toward all-clear need ≥2 sources
-                         │  P0-2 Provenance     │ ← fabricated URLs dropped
+                         │  P0-2 Provenance     │ ← unlisted sites dropped
                          │  P0-3 Freshness      │ ← empty facts can't fake currency
                          │  P1-1 Date sanity    │ ← future/malformed dates nulled
                          │  Severity derivation  │ ← computed, never trusted from LLM
@@ -66,12 +66,12 @@ From the 12-mode failure map in `docs/DATA_QUALITY.md`, three are catastrophic:
 
 **Control: P0-1 Corroboration Gate** (`update_status.py:apply_corroboration_gate`)
 
-Downgrades toward all-clear require ≥2 independent sources, at least one from an official agency host (`ocfa.org`, `ggcity.org`, `epa.gov`, etc.). If the threshold isn't met, the field is forced back to its safe default:
+The two all-clear fields are held back unless the AI listed ≥2 sources, at least one from an official agency host (`ocfa.org`, `ggcity.org`, `epa.gov`, etc.). If the threshold isn't met, the field is forced back to its safe default:
 
 - `evacuation_lifted: true` → forced to `false`
 - `incident_resolved_iso: "2026-..."` → forced to `null`
 
-Danger-side updates (injuries, expansion, new statements) relay immediately on one source. The asymmetry is intentional: over-warning is acceptable, under-warning is not.
+Danger-side updates (injuries, expansion, new statements) relay immediately, with no source count. The asymmetry is intentional: over-warning is acceptable, under-warning is not.
 
 **Tests that catch it:**
 - `test_lifted_requires_corroboration`: single source cannot authorize `lifted=true`
@@ -83,10 +83,10 @@ Danger-side updates (injuries, expansion, new statements) relay immediately on o
 
 **Control: P0-2 Source/URL Integrity** (`update_status.py:validate_provenance`)
 
-Every statement's `source_url` is checked against the set of URLs actually retrieved this run (`sources_checked`). A statement citing a URL not present in `sources_checked` is silently dropped, never published. Statements with no `source_url` at all are rejected.
+Every statement's `source_url` is checked against the AI's own list of sources for this run (`sources_checked`), by website. A statement citing a website not on that list is dropped, never published. A wrong link on a listed website gets through. Statements with no `source_url` at all are rejected.
 
 **Tests that catch it:**
-- `test_fabricated_source_url_not_in_snapshot`: fabricated URL dropped
+- `test_fabricated_source_url_not_in_snapshot`: statement from an unlisted website dropped
 - `test_statement_without_source_url_rejected`: unsourced statement rejected
 - `test_sources_checked_all_wellformed`: malformed URLs filtered
 
@@ -119,7 +119,7 @@ A hallucinated or mis-parsed resolution timestamp (e.g., "2099-01-01") can never
 
 ### Severity derivation (targets F3, F5)
 
-Severity is **computed, not extracted** from the model. The writer derives it from structured fields (`residents`, `lifted`, `resolved_iso`, `injuries`). A partial-facts tick that only updates `videos` does not recompute severity. It carries the previous value forward. This prevents a missing field from silently downgrading the dashboard to "low."
+Severity is **computed, not extracted** from the model. The writer derives it from structured fields (`residents`, `lifted`, `resolved_iso`, `injuries`). A partial-facts tick that only updates `videos` does not recompute severity. It carries the previous value forward. A blank or zero evacuee count still lowers it to "low."
 
 - `test_partial_facts_dont_downgrade_severity`
 
@@ -143,18 +143,18 @@ The central design principle is **asymmetric trust**:
 | Direction | Gate | Rationale |
 |-----------|------|-----------|
 | Danger-side update (injuries, expansion, new statement) | Relays on 1 source | Over-warning is acceptable |
-| Downgrade toward all-clear (lifted, resolved, severity drop) | Requires ≥2 sources, ≥1 official | Under-warning is catastrophic |
-| Data freshness | Advances only on source-backed facts | Stale-but-fresh is worse than visibly stale |
-| Provenance | Dropped unless URL was actually retrieved | A fabricated source is worse than a missing one |
+| Downgrade toward all-clear (lifted, resolved) | Requires ≥2 listed sources, ≥1 official | Under-warning is catastrophic |
+| Data freshness | Does not advance on an empty answer | Stale-but-fresh is worse than visibly stale |
+| Provenance | Dropped unless its website is on the AI's source list | A fabricated source is worse than a missing one |
 
-This mirrors Anthropic's own approach to AI control: the system's authority is bounded by design, not by instruction. The corroboration gate doesn't ask the model to be careful. It structurally prevents a single hallucinated boolean from reaching users.
+This mirrors Anthropic's own approach to AI control: the system's authority is bounded by design, not by instruction. The corroboration gate doesn't ask the model to be careful. It holds back an all-clear unless two sources, one official, are listed.
 
 ## Test coverage summary
 
 | Control | Tests | What they verify |
 |---------|-------|-----------------|
 | P0-1 Corroboration | 2 | Single-source downgrade suppressed; multi-source honored |
-| P0-2 Provenance | 3 | Fabricated URLs dropped; unsourced statements rejected; URL well-formedness |
+| P0-2 Provenance | 3 | Statements from unlisted websites dropped; unsourced statements rejected; URL well-formedness |
 | P0-3 Freshness | 3 | Empty facts don't advance data age; staleness keys off data, not write |
 | P1-1 Date sanity | 3 | Future/malformed dates nulled; valid dates honored |
 | Severity derivation | 1 | Partial facts don't recompute severity |

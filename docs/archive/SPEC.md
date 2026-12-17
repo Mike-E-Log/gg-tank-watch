@@ -51,7 +51,7 @@ Phone (the user's setup, ~30 min)              Laptop (CC build, ~2.5 hr)
 - `dashboard.html`: vanilla JS, polls status.json every 30s, renders 4 panels (hero, tank, evac, sources)
 - `apps-checklist.md`: phone setup instructions for the user (official alert apps + ntfy)
 - `go_bag.md`: printable checklist, NOT embedded in dashboard
-- `config.json`: ntfy topic name, the user's zone status, dashboard refresh interval
+- `config.json`: ntfy topic name, zone status, dashboard refresh interval
 - `README.md`: what each file does, how to run
 - Logs (`updates.log`, `breaking_events.jsonl`): kept in OneDrive project folder
 
@@ -63,7 +63,7 @@ Phone (the user's setup, ~30 min)              Laptop (CC build, ~2.5 hr)
 | Go-bag accordion in dashboard | Low value in-page | Separate `go_bag.md` markdown |
 | Horizontal timeline UI | `breaking_events.jsonl` IS the timeline | Read the JSONL if you want history |
 | AirNow API integration | F8: API key takes ~1 business day | AirNow phone app |
-| Editable You panel | F9: you know your own status | Hardcoded "unknown" |
+| Editable You panel | F9: you know your own status | Hardcoded zone status |
 | Windows toast notifications | ntfy phone covers it | Browser tab title flashes on breaking |
 | Breaking-news keyword poller | F3: false positives + missed signals | Structural diff in update_status.py |
 | Local-server fallback | Premature | `file://` open works for v0 |
@@ -147,7 +147,7 @@ OneDrive\Desktop\GG-tank-updates\
 ### Confirmed premises (post-CEO gate, the user 2026-05-24)
 
 1. Primary risk = missing a material change while NOT actively monitoring.
-2. the user will install official alert apps + ntfy on phone (~30 min).
+2. The user will install official alert apps + ntfy on phone (~30 min).
 3. Dashboard is SECONDARY to the official + push channels.
 4. Logs kept in OneDrive project folder, NOT throwaway.
 5. Build budget **6–8 hours for v0** (post-Eng-review recalibration).
@@ -298,7 +298,7 @@ WebSearch / WebFetch  ──writes──>  status.json  ──reads──>  dash
   - **Hero:** incident name, status headline, severity color band.
   - **Tank panel:** temp (big number), trend arrow, crack-observed flag.
   - **Evac panel:** residents, sq mi, boundary, lifted/expanded flags.
-  - **You panel:** the user's current zone status (read from JSON; one-tap edit on the page writes back via download-the-edited-JSON pattern, out of scope for v1, just display).
+  - **You panel:** current zone status (read from JSON; one-tap edit on the page writes back via download-the-edited-JSON pattern, out of scope for v1, just display).
   - **Official statements:** newest 3, with timestamp + agency + source link.
   - **Footer:** "Last updated 2 min ago" (computed client-side from `last_updated_iso`); "Next check at 3:07 PM"; link to full brief.
 - **Staleness banner:** if `now > stale_after_iso`, red banner: "Data is stale. Last update >30 min ago. Check the writer."

@@ -61,5 +61,5 @@
     }
   ],
   "schema_version": 1,
-  "notes": "Edit zone_status to 'inside' if your address gets added to the evac zone. Set incident.resolved_iso (in a manual writer run via stdin) once the incident officially ends. The map coordinates are best-effort estimates - the evac polygon is the four-street rectangle."
+  "notes": "Set incident.resolved_iso (in a manual writer run via stdin) once the incident officially ends. The map coordinates are best-effort estimates - the evac polygon is the four-street rectangle."
 }
