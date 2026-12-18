@@ -16,7 +16,9 @@ In May 2026 a chemical tank overheated in Garden Grove, California, and about 50
 </p>
 
 <p align="center">
-  <a href="https://ggtankwatch.org"><img src="docs/assets/preview-desktop.png" alt="Desktop view of GG Tank Watch: the map of the former evacuation zone, shelters and the tank facility" width="840"></a>
+  <a href="https://ggtankwatch.org"><img src="docs/assets/preview-desktop-map.png" alt="Desktop view of GG Tank Watch: the map of the former evacuation zone, shelters and the tank facility" width="600"></a>
+  &nbsp;
+  <a href="https://ggtankwatch.org"><img src="docs/assets/preview-phone-news.png" alt="Phone view of GG Tank Watch: the News tab, where each item is labeled official, article or video, dated, and linked to its source" width="176"></a>
 </p>
 
 ## Who did what?
@@ -85,7 +87,7 @@ The AI step is retired and the data is frozen. The checker gaps are written down
 The News tab holds 92 items across 42 outlets: 57 articles, 23 videos and 12 official statements, none dated after the May 26 all-clear. The live archive at [ggtankwatch.org](https://ggtankwatch.org) is kept out of search engines on purpose. The page only relays what officials and outlets published; the project's own reading of the law, not reviewed by a lawyer, is in [`docs/LEGAL.md`](docs/LEGAL.md).
 
 <p align="center">
-  <a href="https://ggtankwatch.org"><img src="docs/assets/preview-grid.png" alt="Phone views of GG Tank Watch: the map, the News tab with every item labeled and dated, the What happened summary, and the map in dark mode" width="420"></a>
+  <a href="https://ggtankwatch.org"><img src="docs/assets/preview-grid.png" alt="Four phone views of GG Tank Watch: the map, the News tab with every item labeled and dated, the What happened summary, and the map in dark mode" width="420"></a>
 </p>
 
 ## Run it yourself

@@ -1,6 +1,6 @@
 # GG Tank Watch: Information Conduit Code of Conduct
 
-GG Tank Watch is a community information conduit. We amplify, translate, and route official emergency information. We do not author safety directives, issue evacuation orders, or substitute for official channels.
+GG Tank Watch is an information conduit, now a frozen archive. It relays and routes official emergency information. It does not author safety directives, issue evacuation orders, or substitute for official channels.
 
 ## Principles
 

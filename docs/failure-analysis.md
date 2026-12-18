@@ -1,6 +1,6 @@
-# Failure analysis: red-team report
+# Failure analysis: 12 known ways to fail
 
-How the automated tests catch each failure mode before it reaches users.
+Which automated tests guard each failure mode, and which modes they do not catch.
 
 > **Correction, December 2026.** Testing the checker with made-up facts found gaps in five modes rated "Guarded" here. F1: the gate counts the sources the AI lists and does not read them, so a false all-clear with two listed sources, one official, gets through. F2: the check compares websites, so a made-up link or quote on a listed website gets through. F5 and F6: an answer that found nothing but still fills in some boxes counts as new, so it stamps the data fresh, blanks the evacuee count and lowers the danger level. F11: a date from before the incident gets through. The original ratings are kept as the record.
 
@@ -53,7 +53,7 @@ How the automated tests catch each failure mode before it reaches users.
 | Medium harm | F5, F6, F7, F8 | F5, F6 | F7, F8 | none |
 | Low harm | F9, F10 | none | none | F9, F10 |
 
-**6 of 12 failure modes are fully guarded by automated tests. 4 are partially guarded: the test catches the harmful outcome but not every path that could lead to it. 2 operational modes have no automated coverage, so the staleness banner is the manual fallback.**
+**Original rating, kept as the record (see the December 2026 correction at the top of this page: five of these six ratings had gaps).** 6 of 12 failure modes were rated fully guarded by automated tests. 4 are partially guarded: the test catches the harmful outcome but not every path that could lead to it. 2 operational modes have no automated coverage, so the staleness banner is the manual fallback.
 
 ## What the automated tests cannot catch
 
