@@ -43,7 +43,7 @@ python eval/run_all.py --skip integration
 ## What's NOT covered (yet)
 
 - **Real LLM-as-judge invocation.** Rubrics exist; `run_all.py` doesn't call any LLM. Adding this requires an API key + per-run cost — left as a manual step.
-- **Browser / DOM tests.** No headless Chrome or Playwright. Would need additional deps. The dashboard renders are eyeball-checked by Nancy.
+- **Browser / DOM tests.** No headless Chrome or Playwright. Would need additional deps. The dashboard renders are eyeball-checked by a person.
 - **Atomic-write retry under contention.** Hard to test deterministically (the OneDrive race is non-deterministic). Manual fault injection would be the right approach; deferred.
 
 ## Adding a new test

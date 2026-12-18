@@ -2,6 +2,8 @@
 
 > A first-person writeup of the method and the build. Every claim traces to a file in the repo.
 
+> **Correction, December 2026.** This writeup was written before December 2026 and is kept as the record. Two things in it are out of date. AI coding agents wrote the code, tests and docs, directed by the builder. A December 2026 re-test found gaps in the checker, so lines here that say a safety property always holds are too strong. The current account is the [README](../../README.md) and [failure-analysis.md](../failure-analysis.md).
+
 **TL;DR.** During a chemical-tank evacuation that moved about 50,000 people, I built a dashboard that used an AI language model (LLM) to summarize official and news sources every 30 minutes. The one failure that could get someone killed is the model confidently saying "it's safe" when it isn't. You can't fix that by prompting carefully. So I bounded the model's authority in the system itself. The tool is a pure information conduit: it routes people to officials and writes no safety verdicts of its own. Every model output passes through one validation checkpoint with asymmetric corroboration gates: stricter checks on all-clear signals than on danger signals. An automated eval harness, with control-specific tests gating corroboration, provenance, freshness, and date sanity, checks the behavior on every code change. The design principle is the testable one. You can't write an automated test for "the verdict is correct," but you can write one for "the system never exceeded its authority." This is a small, real instance of scalable oversight (keeping the system's behavior checkable as it operates) and AI control on a deployed consumer system, and the safety work made the product better, not worse.
 
 ## The setup
@@ -97,9 +99,9 @@ The safety contract here is hazard-agnostic. Disclose the AI, write no directive
 
 ## Why I think this is an AI-safety artifact and not just a civic app
 
-The thing worth writing down is small and concrete. A consumer-facing LLM system, deployed under real pressure for real people, whose authority is held by code and watched by an evaluation suite instead of by careful prompting. Every safety property holds because the system is built that way, and there's a test to prove it. The system fails toward visible staleness instead of confident error. And the constraints that made it safe are the same ones that made it more trustworthy and more useful. That's scalable oversight and AI control at hobby scale, but it's the same shape that matters when systems get much larger and more powerful. Don't ask the model to behave. Build the system so that when it misbehaves, the misbehavior can't reach the user looking like the truth.
+The thing worth writing down is small and concrete. An LLM system, built under real pressure during a real emergency, whose authority is held by code and watched by an evaluation suite instead of by careful prompting. Each safety property is built into the system and has a test, though a December 2026 re-test found gaps in several of them. The system fails toward visible staleness instead of confident error. And the constraints that made it safe are the same ones that made it more trustworthy and more useful. That's scalable oversight and AI control at hobby scale, but it's the same shape that matters when systems get much larger and more powerful. Don't ask the model to behave. Build the system so that when it misbehaves, the misbehavior can't reach the user looking like the truth.
 
-I built it on my own, during the emergency. The code, the control architecture, the eval harness, the failure analysis, and the legal research are all in the repo.
+I built it during the emergency by directing AI coding agents. The code, the control architecture, the eval harness, the failure analysis, and the legal research are all in the repo.
 
 ---
 

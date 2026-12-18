@@ -1,6 +1,6 @@
 # Contributing to GG Tank Watch
 
-GG Tank Watch is a volunteer-built information conduit for residents affected by the Garden Grove chemical-tank emergency. We amplify, translate, and route official information; we never author safety directives or substitute for official channels.
+GG Tank Watch is a frozen archive of a page built during the May 2026 Garden Grove chemical-tank emergency, when about 50,000 people were evacuated. It relays and routes official information; it never authors safety directives or substitutes for official channels.
 
 Before contributing, read the [Information Conduit Code of Conduct](CODE_OF_CONDUCT.md).
 

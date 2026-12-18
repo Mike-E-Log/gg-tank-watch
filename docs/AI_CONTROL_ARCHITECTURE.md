@@ -1,6 +1,6 @@
 # AI Control Architecture
 
-How GG Tank Watch ensures model outputs cannot break user safety.
+How GG Tank Watch limits what model outputs can put on the page, and where those limits have gaps.
 
 ## Control flow at a glance
 
@@ -166,8 +166,8 @@ The rest of the suite covers schema validation, writer state-machine behavior (5
 
 ## Why this matters
 
-This is not an academic exercise. During the Garden Grove tank emergency, ~50,000 real people were evacuated. A volunteer-built dashboard using an LLM to summarize news has a specific failure mode that matters: the model confidently saying "it's safe" when it isn't.
+This is not an academic exercise. During the Garden Grove tank emergency, ~50,000 real people were evacuated. A dashboard using an LLM to summarize news has a specific failure mode that matters: the model confidently saying "it's safe" when it isn't.
 
-The architecture ensures that even if the model hallucinates (which it will, eventually) the hallucination cannot reach users in a form that looks like an official all-clear. The dashboard might go stale. It might show fewer statements than it should. It will never tell someone it's safe to go home when it isn't.
+The architecture was built so that a hallucinated all-clear is held back, and so that the dashboard fails toward going stale or showing fewer statements than it should. It does not fully get there. A December 2026 re-test showed that a false all-clear that lists two sources, one of them official, gets through, because the gate counts the sources and does not read them (see the correction in [failure-analysis.md](failure-analysis.md)).
 
-That is the alignment tax never materializing: the safety constraints made the product more trustworthy, not less useful.
+The safety constraints were meant to make the page more trustworthy without making it less useful.
