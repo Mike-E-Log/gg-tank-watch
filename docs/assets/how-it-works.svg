@@ -1,10 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 344" width="960" height="344" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
   <title id="t">How an update reached the page</title>
   <desc id="d">An AI reads news and official pages, then fills in a fixed form. A checker made of plain code, with no AI, reads the form. What passes goes to the page. What fails is dropped or held back.</desc>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker>
   </defs>
-  <rect x="1" y="1" width="958" height="298" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <rect x="1" y="1" width="958" height="342" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="480" y="44" fill="#1f2328" font-size="22" font-weight="700" text-anchor="middle">How an update reached the page</text>
+  <g transform="translate(0 44)">
   <g fill="none" stroke="#57606a" stroke-width="2">
     <path d="M220 150H258" marker-end="url(#a)"/>
     <path d="M450 150H488" marker-end="url(#a)"/>
@@ -33,5 +35,6 @@
   <g fill="#57606a" font-size="16" text-anchor="middle">
     <text x="722" y="70">passes</text>
     <text x="722" y="244">fails</text>
+  </g>
   </g>
 </svg>
