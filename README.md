@@ -86,8 +86,12 @@ The AI step is retired and the data is frozen. The checker gaps are written down
 
 The News tab holds 92 items across 42 outlets: 57 articles, 23 videos and 12 official statements, none dated after the May 26 all-clear. The live archive at [ggtankwatch.org](https://ggtankwatch.org) is kept out of search engines on purpose. The page only relays what officials and outlets published; the project's own reading of the law, not reviewed by a lawyer, is in [`docs/LEGAL.md`](docs/LEGAL.md).
 
+## What does it look like on a phone?
+
+The top of this page shows the News tab on a phone. These are the other screens: the map, the summary of what happened, and the map in dark mode.
+
 <p align="center">
-  <a href="https://ggtankwatch.org"><img src="docs/assets/preview-grid.png" alt="Four phone views of GG Tank Watch: the map, the News tab with every item labeled and dated, the What happened summary, and the map in dark mode" width="420"></a>
+  <a href="https://ggtankwatch.org"><img src="docs/assets/preview-phones.png" alt="Phone views of GG Tank Watch: the map, the What happened summary, and the map in dark mode" width="660"></a>
 </p>
 
 ## Run it yourself
