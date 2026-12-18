@@ -5,11 +5,7 @@
 
 **During a real chemical emergency, an AI gathered the news and plain code decided which of its updates reached the page.**
 
-In May 2026 a chemical tank overheated in Garden Grove, California, and about 50,000 people had to leave their homes. My partner kept seeing the same story under new headlines, so I made one page for the two of us: what officials said, the news, and a map. It was not sent out to the public during the incident. It is now a frozen archive of May 21 to 26, 2026.
-
-> **Informational only. Not official emergency guidance.** The incident resolved **May 26, 2026**. For any current emergency, call **911** and see **[ggcity.org/emergency](https://ggcity.org/emergency)**.
->
-> *Independent and not affiliated with, endorsed by, or operated by the City of Garden Grove, the Orange County Fire Authority, Cal OES, the EPA, or any government agency.*
+In May 2026 a chemical tank overheated in Garden Grove, California, and about 50,000 people had to leave their homes. My partner kept seeing the same story under new headlines, so I made one page for the two of us: what officials said, the news, and a map. It was not sent out to the public during the incident.
 
 <p align="center">
   <img src="docs/assets/how-it-works.svg" alt="An AI reads news and official pages, then fills in a fixed form. A checker made of plain code, with no AI, reads the form. What passes goes to the page. What fails is dropped or held back." width="840">
@@ -20,6 +16,10 @@ In May 2026 a chemical tank overheated in Garden Grove, California, and about 50
   &nbsp;
   <a href="https://ggtankwatch.org"><img src="docs/assets/preview-phone-news.png" alt="Phone view of GG Tank Watch: the News tab, where each item is labeled official, article or video, dated, and linked to its source" width="176"></a>
 </p>
+
+> **Informational only. Not official emergency guidance.** The incident resolved **May 26, 2026**. For any current emergency, call **911** and see **[ggcity.org/emergency](https://ggcity.org/emergency)**.
+>
+> *Independent and not affiliated with, endorsed by, or operated by the City of Garden Grove, the Orange County Fire Authority, Cal OES, the EPA, or any government agency.*
 
 ## Who did what?
 
