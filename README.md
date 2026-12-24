@@ -3,9 +3,9 @@
 [![CI](https://github.com/Mike-E-Log/gg-tank-watch/actions/workflows/eval.yml/badge.svg)](https://github.com/Mike-E-Log/gg-tank-watch/actions/workflows/eval.yml)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**During a real chemical emergency, an AI gathered the news. A checker with fixed rules, and no AI running in it, decided which updates reached the website ([ggtankwatch.org](https://ggtankwatch.org)).**
+**A personal project from a real chemical emergency. It was not official guidance, and it was not sent out to the public during the incident. An AI gathered the news. Fixed safety rules, with no AI running in them, checked each update before it reached the website ([ggtankwatch.org](https://ggtankwatch.org)).**
 
-In May 2026 a chemical tank overheated in Garden Grove, California. About 50,000 people had to leave their homes. The same story kept showing up under new headlines. So I made one website with all of it: what officials said, the news, and a map. It was not sent out to the public during the incident.
+In May 2026 a chemical tank overheated in Garden Grove, California. About 50,000 people had to leave their homes. The same story kept showing up under new headlines. So I made one website with all of it: what officials said, the news, and a map.
 
 <p align="center">
   <img src="docs/assets/how-it-works.svg" alt="Two groups. Group one, AI did this: step 1, an AI searched news and official pages; step 2, the AI filled in a fixed form. Group two, no AI here: step 3, a checker with fixed rules and no AI running read the form; step 4, what passed went to the website, and what failed was dropped or held back." width="840">
@@ -93,6 +93,8 @@ So it caught a form that broke a rule. It missed a form that followed every rule
 - **A false alarm.** Bad news had no source rule.
 
 One test shows the problem. In December 2026 a made-up form said "lifted". It listed one fire authority link and one news link. The same form held a fire authority quote that said the orders were still in place. The checker passed it.
+
+**No person approved each update.** During the incident, the checker was the only gate. For a public emergency website, I would add that step.
 
 Nobody knows how often the real AI was wrong. Its original answers were not saved, so there is nothing to count.
 
